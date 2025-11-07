@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мій простий блог</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Мій простий блог</h1>
+        <nav>
+            <a href="#" onclick="showHome()">Головна</a>
+            <a href="#" onclick="showAddForm()">Додати статтю</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Список статей -->
+        <section id="articles-section">
+            <h2>Останні статті</h2>
+            <div id="articles-list"></div>
+        </section>
+
+        <!-- Форма додавання статті -->
+        <section id="add-article-section" style="display: none;">
+            <h2>Додати нову статтю</h2>
+            <form id="add-article-form">
+                <input type="text" id="article-title" placeholder="Заголовок статті" required>
+                <textarea id="article-content" placeholder="Текст статті" rows="6" required></textarea>
+                <input type="text" id="article-image" placeholder="Назва картинки (напр: photo1.jpg)">
+                <button type="submit">Зберегти статтю</button>
+            </form>
+        </section>
+
+        <!-- Детальний перегляд статті -->
+        <section id="article-detail-section" style="display: none;">
+            <button onclick="showHome()">← Назад</button>
+            <article id="article-detail"></article>
+            <button onclick="editArticle()">Редагувати</button>
+            <button onclick="deleteArticle()">Видалити</button>
+        </section>
+
+        <!-- Форма редагування -->
+        <section id="edit-article-section" style="display: none;">
+            <h2>Редагувати статтю</h2>
+            <form id="edit-article-form">
+                <input type="hidden" id="edit-article-id">
+                <input type="text" id="edit-article-title" placeholder="Заголовок статті" required>
+                <textarea id="edit-article-content" placeholder="Текст статті" rows="6" required></textarea>
+                <input type="text" id="edit-article-image" placeholder="Назва картинки">
+                <button type="submit">Оновити статтю</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2025 Мій простий блог</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
